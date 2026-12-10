@@ -1,6 +1,8 @@
 # Ödev Defterim · Vercel kurulumu
 
-Bu klasör, Ödev Defterim’in bağımsız Next.js sürümüdür. Öğretmen, öğrenci ve veli ekranları, toplu öğrenci ekleme, ödev verme, öğrenci silme, kontrol ekranı ve üç demo girişi dahildir. Gerçek kullanıcılar e-posta ve şifreyle giriş yapar. ChatGPT hesabı gerekmez.
+Bu klasör, Ödev Defterim’in bağımsız Next.js sürümüdür. Öğretmen, öğrenci ve veli ekranları, toplu öğrenci ekleme, ödev verme, öğrenci silme, kontrol ekranı ve üç demo girişi dahildir. Gerçek kullanıcılar e-posta ve şifreyle giriş yapar. Yeni üyelikte şifre en az 6 karakter olmalıdır. Supabase projenizin e-posta sağlayıcı ayarlarında minimum şifre uzunluğunu da 6 olarak ayarlayın. ChatGPT hesabı gerekmez.
+
+Demo hesapları Supabase kurulmadan kullanılabilir. Giriş panelinde **Demo** sekmesini seçin. Örnek sınıf ve değişiklikler aynı tarayıcı profilinde saklanır. Gerçek hesaplar için aşağıdaki Supabase kurulumu gerekir.
 
 ## 1. Dosyaları GitHub’a ekleyin
 

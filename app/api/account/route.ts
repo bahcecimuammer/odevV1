@@ -28,7 +28,7 @@ export async function POST(req:NextRequest){
      const email=typeof b.email==="string"?b.email.trim().toLowerCase():"",name=typeof b.name==="string"?b.name.trim():"";
      if(!email||email.length>254||!b.password)return failure("E-posta ve şifre girin.");
      const signup=b.action==="signup";
-     if(signup&&(!name||name.length>100||b.password.length<12))return failure("Ad soyad ve en az 12 karakterlik şifre girin.");
+     if(signup&&(!name||name.length>100||b.password.length<6))return failure("Ad soyad ve en az 6 karakterlik şifre girin.");
      const upstream=await fetch(url.replace(/\/$/,"")+"/auth/v1/"+(signup?"signup":"token?grant_type=password"),{method:"POST",headers:{apikey:key,"Content-Type":"application/json"},body:JSON.stringify({email,password:b.password,...(signup?{data:{name}}:{})}),cache:"no-store"});
      const payload=await upstream.json();
      if(!upstream.ok)return failure(upstream.status===429?"Çok fazla istek. Biraz sonra tekrar deneyin.":signup?"Kayıt tamamlanamadı. E-posta ve şifre bilgilerinizi kontrol edin.":"E-posta ve şifrenizi kontrol edin. Önce e-posta adresinizi doğrulayın.",upstream.status===429?429:400);
