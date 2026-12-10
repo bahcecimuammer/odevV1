@@ -1,0 +1,14 @@
+BEGIN;
+CREATE SCHEMA IF NOT EXISTS odev;
+REVOKE ALL ON SCHEMA odev FROM PUBLIC;
+CREATE TABLE IF NOT EXISTS odev.classes(id text PRIMARY KEY,teacher text NOT NULL,name text NOT NULL);
+CREATE INDEX IF NOT EXISTS classes_teacher ON odev.classes(teacher);
+CREATE TABLE IF NOT EXISTS odev.pupils(id text PRIMARY KEY,cid text NOT NULL REFERENCES odev.classes ON DELETE CASCADE,name text NOT NULL,student text NOT NULL,parent text NOT NULL,UNIQUE(cid,student),UNIQUE(id,cid));
+CREATE INDEX IF NOT EXISTS pupils_student ON odev.pupils(student);
+CREATE INDEX IF NOT EXISTS pupils_parent ON odev.pupils(parent);
+CREATE TABLE IF NOT EXISTS odev.tasks(id text PRIMARY KEY,cid text NOT NULL REFERENCES odev.classes ON DELETE CASCADE,subject text NOT NULL,title text NOT NULL,detail text NOT NULL,due date NOT NULL,UNIQUE(id,cid));
+CREATE INDEX IF NOT EXISTS tasks_cid ON odev.tasks(cid);
+CREATE TABLE IF NOT EXISTS odev.marks(task text NOT NULL,pupil text NOT NULL,cid text NOT NULL,role text NOT NULL CHECK(role IN ('student','parent','teacher')),PRIMARY KEY(task,pupil,role),FOREIGN KEY(task,cid) REFERENCES odev.tasks(id,cid) ON DELETE CASCADE,FOREIGN KEY(pupil,cid) REFERENCES odev.pupils(id,cid) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS odev.sessions(token text PRIMARY KEY,uid text NOT NULL,email text NOT NULL,name text NOT NULL,role text NOT NULL,demo_owner text,expires timestamptz NOT NULL);
+CREATE INDEX IF NOT EXISTS sessions_expiry ON odev.sessions(expires);
+COMMIT;
